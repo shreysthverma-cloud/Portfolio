@@ -91,7 +91,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 90px 0 75px;
+      padding: 95px 0 80px;
     }
 
     .badge {
@@ -136,12 +136,6 @@
       margin-bottom: 32px;
     }
 
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -173,6 +167,37 @@
 
     .btn-secondary:hover {
       border-color: var(--accent);
+    }
+
+    /* Matrix Scramble Text Styling */
+    .scramble-char {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      opacity: 0.85;
+    }
+
+    /* Scroll Reveal Banner */
+    .decode-banner {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .decode-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .decode-title {
+      font-size: clamp(1.5rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text);
+      min-height: 1.4em;
     }
 
     /* Sections */
@@ -356,22 +381,9 @@
     footer {
       padding: 28px 0 46px;
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 16px;
-    }
-
-    footer a:hover {
-      color: var(--accent);
     }
   </style>
 </head>
@@ -398,18 +410,20 @@
         <p>
           First-year Mechanical Engineering student at IIT Roorkee exploring 3D CAD modeling, beginner programming, and physics.
         </p>
-        <div class="cta-group">
-          <a href="#projects" class="btn btn-primary">See My Projects</a>
-          <a href="https://github.com/shreysthverma-cloud" target="_blank" class="btn btn-secondary">GitHub ↗</a>
-          <a href="mailto:shreysthverma@gmail.com" class="btn btn-secondary">Email Me</a>
-        </div>
+        <a href="#projects" class="btn btn-primary">See My Projects ↓</a>
+      </div>
+
+      <!-- SCROLL-DRIVEN MATRIX DECODE BANNER -->
+      <div class="decode-banner">
+        <div class="decode-kicker">// SCROLL TO DECODE</div>
+        <div class="decode-title" data-scramble="EXPLORE • BUILD • LEARN">EXPLORE • BUILD • LEARN</div>
       </div>
 
       <!-- PROJECTS -->
       <section id="projects">
         <div class="section-header">
           <div>
-            <h2>Projects</h2>
+            <h2 data-scramble="Projects">Projects</h2>
             <p class="section-sub">Early builds and experiments as I learn.</p>
           </div>
           <span class="hint-pill">Click a card to flip ↻</span>
@@ -525,7 +539,7 @@
 
       <!-- SKILLS -->
       <section id="skills">
-        <h2>Currently Exploring</h2>
+        <h2 data-scramble="Currently Exploring">Currently Exploring</h2>
         <p class="section-sub">Tools, concepts, and subjects I am learning right now.</p>
         <div class="skills-wrap">
           <div class="skill-pill">C++ Basics</div>
@@ -538,13 +552,13 @@
         </div>
       </section>
 
-      <!-- CONTACT -->
+      <!-- CONTACT (ONLY PLACE WITH GITHUB & EMAIL) -->
       <section id="contact">
         <div class="contact-box">
-          <h2>Connect With Me</h2>
+          <h2 data-scramble="Connect With Me">Connect With Me</h2>
           <p>Feel free to check out my GitHub or reach out via email to say hello.</p>
           <div class="social-row">
-            <a href="https://github.com/shreysthverma-cloud" target="_blank" class="btn btn-primary">GitHub</a>
+            <a href="https://github.com/shreysthverma-cloud" target="_blank" class="btn btn-primary">GitHub ↗</a>
             <a href="mailto:shreysthverma@gmail.com" class="btn btn-secondary">shreysthverma@gmail.com</a>
           </div>
         </div>
@@ -552,16 +566,59 @@
     </main>
 
     <footer>
-      <div>© 2026 Shreysth Verma</div>
-      <div>
-        <a href="https://github.com/shreysthverma-cloud" target="_blank">GitHub</a>
-        <a href="mailto:shreysthverma@gmail.com">Email</a>
-      </div>
+      <div>© 2026 Shreysth Verma • IIT Roorkee</div>
     </footer>
   </div>
 
-  <!-- Interactive Physics Background: Schrödinger Orbital Clouds + Pair Production -->
+  <!-- Interactive Physics Background + Scroll Matrix Text Decoder -->
   <script>
+    // ==========================================
+    // 1. SCROLL-DRIVEN MATRIX CHARACTER SCRAMBLE
+    // ==========================================
+    const scrambleChars = "01アイウエオカキクケコ∑∆∫πΩλ#%&*@";
+    const scrambleElements = document.querySelectorAll("[data-scramble]");
+
+    function renderScramble(el, progress) {
+      const target = el.getAttribute("data-scramble");
+      const revealedCount = Math.floor(progress * target.length);
+      let html = "";
+
+      for (let i = 0; i < target.length; i++) {
+        const ch = target[i];
+        if (ch === " ") {
+          html += " ";
+        } else if (i < revealedCount) {
+          html += ch;
+        } else {
+          const randChar = scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+          html += `<span class="scramble-char">${randChar}</span>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    function updateScrollScramble() {
+      const vh = window.innerHeight;
+      scrambleElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        // Progress goes from 0 (when element enters bottom 92% of screen) to 1 (at 48% of screen)
+        const start = vh * 0.92;
+        const end = vh * 0.48;
+        const raw = (start - rect.top) / (start - end);
+        const progress = Math.max(0, Math.min(1, raw));
+        renderScramble(el, progress);
+      });
+    }
+
+    window.addEventListener("scroll", updateScrollScramble, { passive: true });
+    window.addEventListener("resize", updateScrollScramble);
+    // Keep unrevealed characters subtly flickering even when paused mid-scroll
+    setInterval(updateScrollScramble, 90);
+    updateScrollScramble();
+
+    // ==========================================
+    // 2. SCHRÖDINGER ORBITALS + PAIR PRODUCTION
+    // ==========================================
     const canvas = document.getElementById("physics-canvas");
     const ctx = canvas.getContext("2d");
 
@@ -579,7 +636,6 @@
     });
     resize();
 
-    // 1. SCHRÖDINGER ATOMIC ORBITAL PROBABILITY CLOUDS (2p / 3d lobed distributions)
     const orbitals = [
       { cxRatio: 0.78, cyRatio: 0.28, scale: 145, angle: -0.4, type: "p", color: "45, 212, 191" },
       { cxRatio: 0.18, cyRatio: 0.72, scale: 130, angle: 0.5, type: "d", color: "245, 158, 11" }
@@ -612,7 +668,6 @@
       }
     });
 
-    // 2. FEYNMAN PAIR PRODUCTION EVENTS (Photon -> Electron + Positron spirals)
     const pairEvents = [];
     function spawnPairEvent() {
       const fromLeft = Math.random() < 0.5;
@@ -654,7 +709,6 @@
         let x = cx + rawX * Math.cos(orb.angle) - rawY * Math.sin(orb.angle);
         let y = cy + rawX * Math.sin(orb.angle) + rawY * Math.cos(orb.angle);
 
-        // Gentle mouse repulsion
         const dx = x - mouse.x;
         const dy = y - mouse.y;
         const mDist = Math.hypot(dx, dy);
@@ -671,7 +725,6 @@
         ctx.fill();
       });
 
-      // Subtle nucleus glow at orbital centers
       orbitals.forEach((orb) => {
         const cx = width * orb.cxRatio;
         const cy = height * orb.cyRatio;
@@ -696,8 +749,6 @@
         }
 
         const fade = ev.progress > 1 ? Math.max(0, 1 - (ev.progress - 1) / 0.35) : 1;
-
-        // Phase A: Wavy Photon (gamma) approaching vertex
         const photonT = Math.min(1, ev.progress * 2);
 
         ctx.strokeStyle = `rgba(251, 191, 36, ${0.46 * fade})`;
@@ -714,7 +765,6 @@
         }
         ctx.stroke();
 
-        // Phase B: Electron (e-) and Positron (e+) curling apart after vertex
         if (ev.progress > 0.5) {
           const splitT = Math.min(1, (ev.progress - 0.5) * 1.6);
 
@@ -723,7 +773,6 @@
           ctx.arc(ev.vertexX, ev.vertexY, 3, 0, Math.PI * 2);
           ctx.fill();
 
-          // Electron track (curves upward - emerald teal)
           ctx.strokeStyle = `rgba(45, 212, 191, ${0.58 * fade})`;
           ctx.lineWidth = 1.8;
           ctx.beginPath();
@@ -737,7 +786,6 @@
           }
           ctx.stroke();
 
-          // Positron track (curves downward - warm coral/amber)
           ctx.strokeStyle = `rgba(251, 113, 133, ${0.58 * fade})`;
           ctx.lineWidth = 1.8;
           ctx.beginPath();
