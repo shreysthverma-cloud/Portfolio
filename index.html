@@ -133,7 +133,15 @@
       color: var(--muted);
       font-size: 1.1rem;
       max-width: 600px;
+      margin-bottom: 14px;
+    }
+
+    .hero-motto {
+      font-style: italic;
+      color: var(--accent-2);
+      font-size: 0.98rem;
       margin-bottom: 32px;
+      opacity: 0.92;
     }
 
     .btn {
@@ -193,7 +201,7 @@
     }
 
     .decode-title {
-      font-size: clamp(1.45rem, 3.5vw, 2.3rem);
+      font-size: clamp(1.5rem, 3.6vw, 2.35rem);
       font-weight: 800;
       letter-spacing: 1px;
       color: var(--text);
@@ -354,41 +362,6 @@
       transform: translateY(-2px);
     }
 
-    /* Dirac-Inspired Quote Section */
-    .quote-section {
-      padding: 58px 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .quote-card {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 28px 26px;
-      border-left: 3px solid var(--accent-2);
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.07), rgba(11, 16, 21, 0.4));
-      border-radius: 0 14px 14px 0;
-      text-align: left;
-    }
-
-    .quote-text {
-      font-size: 1.12rem;
-      font-style: italic;
-      color: var(--text);
-      line-height: 1.65;
-      margin-bottom: 10px;
-    }
-
-    .quote-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .quote-sub span {
-      color: var(--accent-2);
-      font-weight: 600;
-    }
-
     /* Contact Box */
     .contact-box {
       background: var(--surface);
@@ -445,6 +418,9 @@
         <p>
           First-year Mechanical Engineering student at IIT Roorkee exploring 3D CAD modeling, beginner programming, and physics.
         </p>
+        <div class="hero-motto">
+          “Searching for beauty in equations—and elegance in code.”
+        </div>
         <a href="#projects" class="btn btn-primary">See My Projects ↓</a>
       </div>
 
@@ -587,18 +563,6 @@
         </div>
       </section>
 
-      <!-- DIRAC-INSPIRED PHILOSOPHY QUOTE -->
-      <div class="quote-section">
-        <div class="quote-card">
-          <p class="quote-text">
-            “Whether it is an equation in physics or a few lines of code, true elegance lies in simplicity—when the underlying idea is so clean that beauty comes before complexity.”
-          </p>
-          <div class="quote-sub">
-            Inspired by <span>Paul Dirac</span> — on mathematical beauty in science & engineering
-          </div>
-        </div>
-      </div>
-
       <!-- CONTACT (ONLY PLACE WITH GITHUB & EMAIL) -->
       <section id="contact">
         <div class="contact-box">
@@ -648,6 +612,7 @@
       const vh = window.innerHeight;
       scrambleElements.forEach((el) => {
         const rect = el.getBoundingClientRect();
+        // Progress goes from 0 (when element enters bottom 92% of screen) to 1 (at 48% of screen)
         const start = vh * 0.92;
         const end = vh * 0.48;
         const raw = (start - rect.top) / (start - end);
@@ -658,6 +623,7 @@
 
     window.addEventListener("scroll", updateScrollScramble, { passive: true });
     window.addEventListener("resize", updateScrollScramble);
+    // Keep unrevealed characters subtly flickering even when paused mid-scroll
     setInterval(updateScrollScramble, 90);
     updateScrollScramble();
 
@@ -767,3 +733,11 @@
         ctx.fillStyle = `rgba(${orb.color}, ${flicker})`;
         ctx.beginPath();
         ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      orbitals.forEach((orb) => {
+        const cx = width * orb.cxRatio;
+        const cy = height * orb.cyRatio;
+        const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, 28);
+        grad.addColor
