@@ -6,14 +6,16 @@
   <title>Shreysth Verma | Portfolio</title>
   <style>
     :root {
-      --bg: #0a0a0f;
-      --surface: #13131d;
-      --surface-hover: #1a1a28;
-      --border: #262638;
+      --bg: #06070c;
+      --surface: rgba(16, 18, 28, 0.78);
+      --surface-solid: #10121c;
+      --border: rgba(56, 189, 248, 0.18);
+      --border-bright: rgba(56, 189, 248, 0.55);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
+      --accent-2: #818cf8;
+      --glow: rgba(56, 189, 248, 0.22);
     }
 
     * {
@@ -31,23 +33,49 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 0 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fullscreen Animated Background Canvas (Matrix + Dynamic Waves) */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Subtle radial vignette for readability */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, transparent 20%, rgba(6, 7, 12, 0.85) 95%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 22px;
     }
 
     /* Navigation */
     nav {
-      max-width: 900px;
-      margin: 0 auto;
       padding: 24px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
     }
 
     .logo {
-      font-weight: 700;
-      font-size: 1.15rem;
+      font-weight: 800;
+      font-size: 1.2rem;
       letter-spacing: -0.5px;
       color: var(--text);
       text-decoration: none;
@@ -59,13 +87,14 @@
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 26px;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
       font-size: 0.95rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
@@ -73,38 +102,49 @@
       color: var(--accent);
     }
 
-    /* Main Container */
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
     /* Hero Section */
     .hero {
-      padding: 90px 0 70px;
+      padding: 95px 0 80px;
     }
 
     .badge {
-      display: inline-block;
-      background: var(--accent-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 14px;
+      border: 1px solid var(--border-bright);
+      padding: 6px 15px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      line-height: 1.15;
-      letter-spacing: -1px;
-      margin-bottom: 18px;
+      font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+      line-height: 1.13;
+      letter-spacing: -1.2px;
+      margin-bottom: 20px;
     }
 
     .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      background: linear-gradient(95deg, #38bdf8, #818cf8, #c084fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -113,7 +153,7 @@
       color: var(--muted);
       font-size: 1.12rem;
       max-width: 640px;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
     .cta-group {
@@ -123,12 +163,13 @@
     }
 
     .btn {
-      padding: 12px 24px;
-      border-radius: 8px;
+      padding: 12px 26px;
+      border-radius: 9px;
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -136,95 +177,180 @@
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #06121e;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #050811;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 26px rgba(56, 189, 248, 0.45);
     }
 
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
     }
 
     .btn-secondary:hover {
-      background: var(--surface-hover);
+      border-color: var(--accent);
     }
 
     /* Sections */
     section {
-      padding: 60px 0;
+      padding: 70px 0;
       border-top: 1px solid var(--border);
     }
 
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
     h2 {
-      font-size: 1.7rem;
-      margin-bottom: 10px;
+      font-size: 1.8rem;
       letter-spacing: -0.5px;
     }
 
     .section-sub {
       color: var(--muted);
-      margin-bottom: 32px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
-    /* Project Grid */
+    .hint-pill {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* 3D Rotating / Flipping Flashcard Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 24px;
+      perspective: 1200px;
     }
 
-    .card {
+    .flashcard {
+      height: 340px;
+      position: relative;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      border-radius: 16px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      background: var(--surface-hover);
+    .flashcard:hover .card-face {
+      border-color: var(--border-bright);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.14);
     }
 
-    .card-tag {
-      font-size: 0.78rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-weight: 600;
-      margin-bottom: 8px;
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(20, 24, 42, 0.94), rgba(11, 14, 24, 0.96));
+      border-color: var(--border-bright);
     }
 
-    .card h3 {
-      font-size: 1.2rem;
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 10px;
     }
 
-    .card p {
+    .card-tag {
+      font-size: 0.76rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      font-weight: 700;
+    }
+
+    .flip-icon {
+      font-size: 0.76rem;
       color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .card-face h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card-face p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.58;
+    }
+
+    .back-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .back-list li {
+      font-size: 0.89rem;
+      color: #cbd5e1;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .back-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
     }
 
     .tech-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 14px;
     }
 
     .tech {
-      background: #1c1c2b;
-      color: #cbd5e1;
-      font-size: 0.78rem;
+      background: rgba(56, 189, 248, 0.08);
+      color: #bae6fd;
+      font-size: 0.76rem;
       padding: 4px 10px;
       border-radius: 6px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(56, 189, 248, 0.22);
     }
 
     /* Skills Pills */
@@ -232,36 +358,43 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-top: 22px;
     }
 
     .skill-pill {
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 10px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.92rem;
       color: var(--text);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
     }
 
     /* Contact Box */
     .contact-box {
-      background: linear-gradient(145deg, #13131d, #0f172a);
+      background: linear-gradient(145deg, rgba(18, 22, 38, 0.85), rgba(10, 12, 22, 0.9));
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 36px;
+      border-radius: 16px;
+      padding: 42px 28px;
       text-align: center;
+      backdrop-filter: blur(12px);
     }
 
     .contact-box p {
       color: var(--muted);
       max-width: 500px;
-      margin: 10px auto 24px;
+      margin: 12px auto 26px;
     }
 
     /* Footer */
     footer {
-      max-width: 900px;
-      margin: 0 auto;
       padding: 30px 0 50px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -275,7 +408,8 @@
     footer a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 16px;
+      margin-left: 18px;
+      transition: color 0.2s;
     }
 
     footer a:hover {
@@ -285,113 +419,205 @@
 </head>
 <body>
 
-  <nav>
-    <a href="#" class="logo">Shreysth<span>.</span></a>
-    <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+  <!-- Animated Matrix + Dynamic Wave Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="vignette"></div>
 
-  <main>
-    <!-- HERO -->
-    <div class="hero">
-      <div class="badge">Mechanical Engineering • IIT Roorkee</div>
-      <h1>Hi, I'm <span>Shreysth Verma</span>.<br>I build hardware, CAD & web tools.</h1>
-      <p>
-        First-year Mechanical Engineering undergrad at IIT Roorkee exploring embedded systems, 3D CAD modeling, and software development.
-      </p>
-      <div class="cta-group">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Shreysth<span>.</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
       </div>
-    </div>
+    </nav>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <h2>Featured Projects</h2>
-      <p class="section-sub">A few things I've designed, built, and shipped recently.</p>
-
-      <div class="grid">
-        <div class="card">
-          <div>
-            <div class="card-tag">Hardware & Automation</div>
-            <h3>Automatic Waste Segregator</h3>
-            <p>
-              Built an automated workshop scrap sorter using an Arduino Mega 2560, inductive proximity, IR, and raindrop sensors with stepper and servo actuation to separate metal, wet, and dry waste.
-            </p>
-          </div>
-          <div class="tech-list">
-            <span class="tech">Arduino Mega</span>
-            <span class="tech">C++</span>
-            <span class="tech">Sensors & Motors</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-tag">Web Application</div>
-            <h3>CampusBite</h3>
-            <p>
-              A dietary optimization web app built for IIT Roorkee students to plan meal combinations across hostel messes and campus canteens based on calorie goals, budget, and ratings.
-            </p>
-          </div>
-          <div class="tech-list">
-            <span class="tech">Web App</span>
-            <span class="tech">UI/UX</span>
-            <span class="tech">Optimization</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-tag">Mechanical Design</div>
-            <h3>3D CAD & Turbine Prototyping</h3>
-            <p>
-              Designed custom mechanical parts and prepared helical Savonius wind turbine geometries in SOLIDWORKS for additive manufacturing and rapid prototyping.
-            </p>
-          </div>
-          <div class="tech-list">
-            <span class="tech">SOLIDWORKS 2026</span>
-            <span class="tech">3D Printing</span>
-            <span class="tech">CAD</span>
-          </div>
+    <main>
+      <!-- HERO -->
+      <div class="hero">
+        <div class="badge"><span class="dot"></span> Mechanical Engineering • IIT Roorkee</div>
+        <h1>Hi, I'm <span>Shreysth Verma</span>.<br>Exploring CAD, Code & Interactive Systems.</h1>
+        <p>
+          First-year Mechanical Engineering undergrad at IIT Roorkee building interactive games, 3D CAD models, and modern user interfaces while diving into physics and software development.
+        </p>
+        <div class="cta-group">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
         </div>
       </div>
-    </section>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <h2>Tools & Technologies</h2>
-      <p class="section-sub">Hardware, design, and programming tools I work with.</p>
-      <div class="skills-wrap">
-        <div class="skill-pill">C++</div>
-        <div class="skill-pill">SOLIDWORKS</div>
-        <div class="skill-pill">Arduino & Embedded Systems</div>
-        <div class="skill-pill">HTML & CSS</div>
-        <div class="skill-pill">3D Printing & Prototyping</div>
-        <div class="skill-pill">Git & GitHub</div>
+      <!-- PROJECTS (Interactive Rotating Flashcards) -->
+      <section id="projects">
+        <div class="section-header">
+          <div>
+            <h2>Featured Projects</h2>
+            <p class="section-sub">Things I've designed, coded, and prototyped.</p>
+          </div>
+          <span class="hint-pill">Click any card to flip ↻</span>
+        </div>
+
+        <div class="grid">
+          <!-- Card 1: Falling Words Typing Game -->
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <!-- Front -->
+            <div class="card-face card-front">
+              <div>
+                <div class="card-top-row">
+                  <span class="card-tag">Game Development</span>
+                  <span class="flip-icon">Flip ↻</span>
+                </div>
+                <h3>WordFall — Typing Arcade</h3>
+                <p>
+                  A fast-paced arcade typing game where words descend continuously from the top of the screen, challenging players to type and clear targets before they breach the bottom boundary.
+                </p>
+              </div>
+              <div class="tech-list">
+                <span class="tech">Game Loop</span>
+                <span class="tech">Real-Time Input</span>
+                <span class="tech">Collision Logic</span>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="card-face card-back">
+              <div>
+                <div class="card-top-row">
+                  <span class="card-tag">Key Highlights</span>
+                  <span class="flip-icon">Back ↺</span>
+                </div>
+                <h3>How It Works</h3>
+                <ul class="back-list">
+                  <li>Real-time keyboard listener matching active keystrokes to falling word entities.</li>
+                  <li>Progressive difficulty scaling that increases spawn rates and fall velocity over time.</li>
+                  <li>Boundary detection and live score/accuracy tracking built from scratch.</li>
+                </ul>
+              </div>
+              <div class="tech-list">
+                <span class="tech">First Software Build</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: CampusBite UI -->
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <!-- Front -->
+            <div class="card-face card-front">
+              <div>
+                <div class="card-top-row">
+                  <span class="card-tag">UI Design & Prototyping</span>
+                  <span class="flip-icon">Flip ↻</span>
+                </div>
+                <h3>CampusBite Interface</h3>
+                <p>
+                  Designed and prototyped the frontend user interface for CampusBite—a meal-planning concept tailored for IIT Roorkee students to browse mess and canteen options by budget and nutrition.
+                </p>
+              </div>
+              <div class="tech-list">
+                <span class="tech">UI/UX Design</span>
+                <span class="tech">AI-Assisted Workflow</span>
+                <span class="tech">Frontend</span>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="card-face card-back">
+              <div>
+                <div class="card-top-row">
+                  <span class="card-tag">Design Focus</span>
+                  <span class="flip-icon">Back ↺</span>
+                </div>
+                <h3>My Contribution</h3>
+                <ul class="back-list">
+                  <li>Crafted clean, student-friendly layouts for comparing daily mess menus and canteen dishes.</li>
+                  <li>Leveraged AI-assisted UI generation tools to rapidly iterate on visual components and user flows.</li>
+                  <li>Built during a collaborative 4-person campus sprint.</li>
+                </ul>
+              </div>
+              <div class="tech-list">
+                <span class="tech">Rapid Prototyping</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: 3D CAD -->
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <!-- Front -->
+            <div class="card-face card-front">
+              <div>
+                <div class="card-top-row">
+                  <span class="card-tag">Mechanical CAD</span>
+                  <span class="flip-icon">Flip ↻</span>
+                </div>
+                <h3>3D CAD & Turbine Modeling</h3>
+                <p>
+                  Modeled custom mechanical components and prepared helical Savonius wind turbine geometries in SOLIDWORKS for 3D printing and physical prototyping.
+                </p>
+              </div>
+              <div class="tech-list">
+                <span class="tech">SOLIDWORKS 2026</span>
+                <span class="tech">3D Printing</span>
+                <span class="tech">Part Design</span>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="card-face card-back">
+              <div>
+                <div class="card-top-row">
+                  <span class="card-tag">Engineering Workflow</span>
+                  <span class="flip-icon">Back ↺</span>
+                </div>
+                <h3>Technical Details</h3>
+                <ul class="back-list">
+                  <li>Parametric sketching, lofting, and assembly constraints in SOLIDWORKS Design 2026.</li>
+                  <li>Mesh inspection and STL preparation for additive manufacturing lab prints.</li>
+                  <li>Exploring custom airframe CAD for future DIY quadcopter builds.</li>
+                </ul>
+              </div>
+              <div class="tech-list">
+                <span class="tech">CAD / CAM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <h2>Tools & Technologies</h2>
+        <p class="section-sub">Languages, design software, and tools I'm actively building with.</p>
+        <div class="skills-wrap">
+          <div class="skill-pill">C++</div>
+          <div class="skill-pill">SOLIDWORKS 2026</div>
+          <div class="skill-pill">HTML & CSS</div>
+          <div class="skill-pill">3D Printing & Prototyping</div>
+          <div class="skill-pill">AI-Assisted Web Design</div>
+          <div class="skill-pill">GitHub & Vercel</div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="contact-box">
+          <h2>Let's Connect</h2>
+          <p>Want to talk about mechanical design, physics, or beginner-friendly coding projects? Drop me a message.</p>
+          <a href="mailto:your.email@example.com" class="btn btn-primary">Send an Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 Shreysth Verma</div>
+      <div>
+        <a href="https://github.com/" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
       </div>
-    </section>
+    </footer>
+  </div>
 
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="contact-box">
-        <h2>Let's Connect</h2>
-        <p>Interested in collaborating on hardware builds, software projects, or campus initiatives? Feel free to reach out.</p>
-        <a href="mailto:your.email@example.com" class="btn btn-primary">Send an Email</a>
-      </div>
-    </section>
-  </main>
+  <!-- Background Animation Script: Subtle Matrix Rain + Flowing Sine Waves -->
+  <script>
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
 
-  <footer>
-    <div>© 2026 Shreysth Verma</div>
-    <div>
-      <a href="https://github.com/" target="_blank">GitHub</a>
-      <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
-    </div>
-  </footer>
-
-</body>
-</html>
+    let width, height, columns, drops;
+    const chars = "01アイウエオカキクケコ∑∆∫πΩλ";
+    const fontSize = 1
