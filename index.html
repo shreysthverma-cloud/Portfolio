@@ -6,14 +6,14 @@
   <title>Shreysth Verma | Portfolio</title>
   <style>
     :root {
-      --bg: #05060a;
-      --surface: rgba(14, 17, 28, 0.72);
-      --border: rgba(56, 189, 248, 0.22);
-      --border-bright: rgba(56, 189, 248, 0.65);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #a78bfa;
+      --bg: #040608;
+      --surface: rgba(11, 16, 21, 0.76);
+      --border: rgba(45, 212, 191, 0.18);
+      --border-bright: rgba(45, 212, 191, 0.58);
+      --text: #f3f6f9;
+      --muted: #8b9bb0;
+      --accent: #2dd4bf;
+      --accent-2: #f59e0b;
     }
 
     * {
@@ -98,7 +98,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(45, 212, 191, 0.1);
       color: var(--accent);
       border: 1px solid var(--border-bright);
       padding: 6px 14px;
@@ -124,7 +124,7 @@
     }
 
     .hero h1 span {
-      background: linear-gradient(95deg, #38bdf8, #a78bfa);
+      background: linear-gradient(95deg, #2dd4bf, #5eead4, #fbbf24);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -159,9 +159,9 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      color: #05060a;
-      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.25);
+      background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+      color: #040608;
+      box-shadow: 0 4px 18px rgba(45, 212, 191, 0.24);
     }
 
     .btn-secondary {
@@ -203,7 +203,7 @@
     .hint-pill {
       font-size: 0.8rem;
       color: var(--accent);
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(45, 212, 191, 0.08);
       border: 1px solid var(--border);
       padding: 4px 12px;
       border-radius: 999px;
@@ -251,7 +251,7 @@
 
     .card-back {
       transform: rotateY(180deg);
-      background: rgba(18, 22, 38, 0.88);
+      background: rgba(13, 20, 26, 0.9);
       border-color: var(--border-bright);
     }
 
@@ -273,7 +273,7 @@
     .flip-icon {
       font-size: 0.75rem;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       padding: 3px 8px;
       border-radius: 6px;
     }
@@ -297,12 +297,12 @@
     }
 
     .tech {
-      background: rgba(56, 189, 248, 0.08);
-      color: #bae6fd;
+      background: rgba(45, 212, 191, 0.08);
+      color: #99f6e4;
       font-size: 0.76rem;
       padding: 4px 10px;
       border-radius: 6px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(45, 212, 191, 0.22);
     }
 
     /* Skills Pills */
@@ -321,6 +321,12 @@
       font-size: 0.9rem;
       color: var(--text);
       backdrop-filter: blur(8px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     /* Contact Box */
@@ -520,12 +526,14 @@
       <!-- SKILLS -->
       <section id="skills">
         <h2>Currently Exploring</h2>
-        <p class="section-sub">Tools and subjects I am learning right now.</p>
+        <p class="section-sub">Tools, concepts, and subjects I am learning right now.</p>
         <div class="skills-wrap">
           <div class="skill-pill">C++ Basics</div>
           <div class="skill-pill">SOLIDWORKS</div>
           <div class="skill-pill">HTML & CSS</div>
           <div class="skill-pill">3D Printing</div>
+          <div class="skill-pill">Blockchain Concepts</div>
+          <div class="skill-pill">Large Language Models (LLMs)</div>
           <div class="skill-pill">Special Relativity & Quantum Mechanics</div>
         </div>
       </section>
@@ -573,8 +581,8 @@
 
     // 1. SCHRÖDINGER ATOMIC ORBITAL PROBABILITY CLOUDS (2p / 3d lobed distributions)
     const orbitals = [
-      { cxRatio: 0.78, cyRatio: 0.28, scale: 145, angle: -0.4, type: "p", color: "56, 189, 248" },
-      { cxRatio: 0.18, cyRatio: 0.72, scale: 130, angle: 0.5, type: "d", color: "167, 139, 250" }
+      { cxRatio: 0.78, cyRatio: 0.28, scale: 145, angle: -0.4, type: "p", color: "45, 212, 191" },
+      { cxRatio: 0.18, cyRatio: 0.72, scale: 130, angle: 0.5, type: "d", color: "245, 158, 11" }
     ];
 
     const orbitalParticles = [];
@@ -692,7 +700,7 @@
         // Phase A: Wavy Photon (gamma) approaching vertex
         const photonT = Math.min(1, ev.progress * 2);
 
-        ctx.strokeStyle = `rgba(250, 204, 21, ${0.42 * fade})`;
+        ctx.strokeStyle = `rgba(251, 191, 36, ${0.46 * fade})`;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         const steps = 60;
@@ -715,8 +723,8 @@
           ctx.arc(ev.vertexX, ev.vertexY, 3, 0, Math.PI * 2);
           ctx.fill();
 
-          // Electron track (curves upward)
-          ctx.strokeStyle = `rgba(56, 189, 248, ${0.55 * fade})`;
+          // Electron track (curves upward - emerald teal)
+          ctx.strokeStyle = `rgba(45, 212, 191, ${0.58 * fade})`;
           ctx.lineWidth = 1.8;
           ctx.beginPath();
           for (let s = 0; s <= 50 * splitT; s++) {
@@ -729,8 +737,8 @@
           }
           ctx.stroke();
 
-          // Positron track (curves downward)
-          ctx.strokeStyle = `rgba(244, 114, 182, ${0.55 * fade})`;
+          // Positron track (curves downward - warm coral/amber)
+          ctx.strokeStyle = `rgba(251, 113, 133, ${0.58 * fade})`;
           ctx.lineWidth = 1.8;
           ctx.beginPath();
           for (let s = 0; s <= 50 * splitT; s++) {
